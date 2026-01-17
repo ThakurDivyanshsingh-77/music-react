@@ -1,0 +1,204 @@
+ .song-container {
+  padding: 2rem;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease-in-out;
+  
+}
+ /* Default heading */
+.song-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  color: #222;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Dark mode + glow */
+.dark .song-title {
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 15px #4f46e5, 0 0 30px #4f46e5;
+}
+
+
+.mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.song-search-bar {
+  width: 250px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: all 0.3s ease-in-out;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.song-search-bar::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.song-search-bar:focus {
+  width: 300px;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ff4d6d;
+  box-shadow: 0 6px 15px rgba(255, 77, 109, 0.5);
+}
+
+.mood-button {
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.mood-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.mood-button.selected {
+  border: 2px solid white;
+  transform: scale(1.05);
+}
+
+.filter-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.track-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0.75rem 0;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.track-card:hover {
+  transform: scale(1.02);
+}
+
+.no-results {
+  font-size: 1.1rem;
+  color: #333;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+@media screen and (max-width: 600px) {
+  .song-title {
+    font-size: 2rem;
+  }
+
+  .mood-button {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+}
+.song-container {
+  padding: 2rem;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.song-container.light {
+  color: #222;
+}
+
+.song-container.dark {
+  color: #f9f9f9;
+  background-color: #111 !important;
+}
+
+.song-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.song-title {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.mood-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.mood-button {
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s ease;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.mood-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+}
+
+.mood-button.selected {
+  border: 2px solid white;
+  transform: scale(1.1);
+}
+
+.theme-toggle {
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.filter-controls select {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  font-size: 1rem;
+}
+
+.song-container.dark .filter-controls select {
+  background-color: #222;
+  color: white;
+  border-color: #444;
+}

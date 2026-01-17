@@ -1,0 +1,160 @@
+.feedback-container {
+  max-width: 650px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  border-radius: 14px;
+  background: #ffffff; /* Paper white */
+  border: 1px solid #e5e7eb; /* Light grey border */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  font-family: "Inter", "Poppins", sans-serif;
+  color: #111827; /* Dark text */
+  transition: transform 0.3s ease;
+}
+
+.feedback-container:hover {
+  transform: translateY(-3px);
+}
+
+.feedback-title {
+  text-align: center;
+  font-size: 1.9rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #1f2937;
+  position: relative;
+}
+
+.feedback-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 0.8rem auto 0;
+  border-radius: 3px;
+  background: linear-gradient(to right, #3b82f6, #10b981);
+}
+
+/* --- Form --- */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  position: relative;
+  width: 100%;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #111827;
+  font-size: 1rem;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: none;
+}
+
+/* --- Focus style --- */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* --- Labels --- */
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* --- Button --- */
+.feedback-button {
+  background: linear-gradient(135deg, #2563eb, #10b981);
+  color: #fff;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.feedback-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.35);
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 1024px) {
+  .feedback-container {
+    max-width: 90%;
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .feedback-container {
+    margin: 2rem auto;
+    padding: 1.8rem;
+  }
+
+  .feedback-title {
+    font-size: 1.6rem;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 0.95rem;
+    padding: 0.9rem;
+  }
+
+  .feedback-button {
+    font-size: 0.95rem;
+    padding: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .feedback-container {
+    margin: 1.5rem;
+    padding: 1.2rem;
+    border-radius: 10px;
+  }
+
+  .feedback-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 0.9rem;
+    padding: 0.8rem;
+  }
+
+  .feedback-button {
+    font-size: 0.9rem;
+    padding: 0.8rem;
+  }
+}

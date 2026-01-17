@@ -1,0 +1,40 @@
+/* Spotify-style search bar CSS */
+
+.spotify-search-bar {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.spotify-search-bar input[type="text"] {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border-radius: 50px;
+  border: none;
+  background-color: #282828;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  transition: background-color 0.3s ease;
+}
+
+.spotify-search-bar input[type="text"]::placeholder {
+  color: #b3b3b3;
+}
+
+.spotify-search-bar input[type="text"]:focus {
+  background-color: #3e3e3e;
+  box-shadow: 0 0 8px #1db954;
+}
+
+.spotify-search-bar .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #b3b3b3;
+  font-size: 18px;
+}

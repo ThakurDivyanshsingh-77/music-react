@@ -1,0 +1,59 @@
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  transition: background-color 0.4s;
+  border-radius: 34px;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: transform 0.4s;
+  border-radius: 50%;
+}
+
+/* Move slider knob when checked */
+.theme-switch input:checked + .slider::before {
+  transform: translateX(26px);
+}
+
+/* Change background color when checked */
+.theme-switch input:checked + .slider {
+  background-color: #333;
+}
+
+/* Add emoji inside the slider */
+.slider::after {
+  content: "☀️";
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  font-size: 16px;
+  transition: opacity 0.4s;
+}
+
+.theme-switch input:checked + .slider::after {
+  content: "🌙";
+  left: 8px;
+  right: auto;
+}

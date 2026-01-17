@@ -1,0 +1,184 @@
+/* Mood Changer CSS - Enhanced Visual Mood Selector */
+.mood-changer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.mood-changer-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 2rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 800px;
+  width: 100%;
+}
+
+.mood-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  overflow: hidden;
+}
+
+.mood-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: inherit;
+  filter: blur(20px);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+.mood-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.mood-card.active {
+  border-color: white;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.mood-emoji {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.mood-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.mood-description {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+/* Individual mood styles based on moods.js */
+.mood-happy {
+  background: linear-gradient(135deg, #ffe066 0%, #ffcc00 100%);
+}
+
+.mood-sad {
+  background: linear-gradient(135deg, #a2d2ff 0%, #7bb3ff 100%);
+}
+
+.mood-energetic {
+  background: linear-gradient(135deg, #ff595e 0%, #ff4757 100%);
+}
+
+.mood-relaxed {
+  background: linear-gradient(135deg, #2685ff 0%, #1e7bff 100%);
+}
+
+.mood-romantic {
+  background: linear-gradient(135deg, #ff99cc 0%, #ff66b3 100%);
+}
+
+.mood-creative {
+  background: linear-gradient(135deg, #ffcc00 0%, #ffaa00 100%);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .mood-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .mood-card {
+    padding: 1.5rem;
+  }
+  
+  .mood-emoji {
+    font-size: 2.5rem;
+  }
+}
+
+/* Animation effects */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.mood-card.active {
+  animation: pulse 2s infinite;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .mood-changer-container {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  }
+}
+
+/* Floating animation for inactive moods */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.mood-card:not(.active):hover {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Glow effect for active mood */
+.mood-card.active::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
